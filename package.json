@@ -1,0 +1,41 @@
+{
+  "name": "truthenv",
+  "version": "0.1.0",
+  "description": "Tiny zero-dependency helper for safely reading boolean environment flags.",
+  "type": "module",
+  "main": "./index.cjs",
+  "module": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js",
+      "require": "./index.cjs"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "index.js",
+    "index.cjs",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "env",
+    "environment",
+    "boolean",
+    "flag",
+    "dotenv",
+    "config",
+    "zero-dependency"
+  ],
+  "author": "Lino Brendler",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14"
+  },
+  "scripts": {
+    "test": "node test.mjs"
+  }
+}
