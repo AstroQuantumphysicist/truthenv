@@ -1,5 +1,5 @@
-const TRUE_VALUES = new Set(['1', 'true', 't', 'yes', 'y', 'on', 'enabled']);
-const FALSE_VALUES = new Set(['0', 'false', 'f', 'no', 'n', 'off', 'disabled', '']);
+const TRUE_VALUES = new Set(['1', 'true', 't', 'yes', 'y', 'on', 'enabled', 'enable']);
+const FALSE_VALUES = new Set(['0', 'false', 'f', 'no', 'n', 'off', 'disabled', 'disable', '']);
 
 export function toFlag(value, fallback = false) {
   if (value === undefined || value === null) return fallback;
@@ -17,6 +17,16 @@ export function envFlag(name, options = {}) {
   const env = options.env ?? (typeof process !== 'undefined' ? process.env : {});
   const fallback = options.default ?? false;
   const value = env?.[name];
+
+  if (options.strict && value !== undefined && value !== null) {
+    const normalized = String(value).trim().toLowerCase();
+    if (!TRUE_VALUES.has(normalized) && !FALSE_VALUES.has(normalized)) {
+      throw new TypeError(
+        `Invalid boolean env flag ${name}=${JSON.stringify(value)}. ` +
+          'Use true/false, 1/0, yes/no, on/off, or enabled/disabled.'
+      );
+    }
+  }
 
   return toFlag(value, fallback);
 }
