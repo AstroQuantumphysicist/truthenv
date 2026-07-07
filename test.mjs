@@ -26,4 +26,10 @@ assert.equal(cjs('X', { env: { X: 'yes' } }), true);
 
 assert.throws(() => envFlag('X', { env: { X: 'maybe' }, strict: true }), TypeError);
 
+assert.equal(toFlag(NaN), false);
+assert.equal(toFlag(NaN, true), true);
+assert.equal(toFlag(0), false);
+assert.equal(toFlag(-0), false);
+assert.equal(toFlag(42), true);
+
 console.log('All tests passed.');
