@@ -27,6 +27,8 @@ if (process.env.FEATURE_AI_SEARCH) {
 | `yes` | `no` |
 | `on` | `off` |
 | `enabled` | `disabled` |
+| `active` | `inactive` |
+| `ok` | `nope` |
 
 ## Install
 
