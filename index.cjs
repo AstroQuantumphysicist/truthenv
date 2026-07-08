@@ -1,12 +1,15 @@
 'use strict';
 
-const TRUE_VALUES = new Set(['1', 'true', 't', 'yes', 'y', 'on', 'enabled', 'enable']);
-const FALSE_VALUES = new Set(['0', 'false', 'f', 'no', 'n', 'off', 'disabled', 'disable', '']);
+const TRUE_VALUES = new Set(['1', 'true', 't', 'yes', 'y', 'on', 'enabled', 'enable', 'active', 'ok']);
+const FALSE_VALUES = new Set(['0', 'false', 'f', 'no', 'n', 'off', 'disabled', 'disable', 'inactive', 'nope', '']);
 
 function toFlag(value, fallback = false) {
   if (value === undefined || value === null) return fallback;
   if (typeof value === 'boolean') return value;
-  if (typeof value === 'number') return value !== 0;
+  if (typeof value === 'number') {
+    if (Number.isNaN(value)) return fallback;
+    return value !== 0;
+  }
 
   const normalized = String(value).trim().toLowerCase();
   if (TRUE_VALUES.has(normalized)) return true;

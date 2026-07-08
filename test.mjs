@@ -8,6 +8,8 @@ assert.equal(toFlag('1'), true);
 assert.equal(toFlag('yes'), true);
 assert.equal(toFlag('on'), true);
 assert.equal(toFlag('enabled'), true);
+assert.equal(toFlag('active'), true);
+assert.equal(toFlag('ok'), true);
 
 assert.equal(toFlag('false'), false);
 assert.equal(toFlag('FALSE'), false);
@@ -15,6 +17,8 @@ assert.equal(toFlag('0'), false);
 assert.equal(toFlag('no'), false);
 assert.equal(toFlag('off'), false);
 assert.equal(toFlag('disabled'), false);
+assert.equal(toFlag('inactive'), false);
+assert.equal(toFlag('nope'), false);
 assert.equal(toFlag(''), false);
 
 assert.equal(toFlag(undefined), false);

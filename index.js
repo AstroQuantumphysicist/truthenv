@@ -1,5 +1,5 @@
-const TRUE_VALUES = new Set(['1', 'true', 't', 'yes', 'y', 'on', 'enabled', 'enable']);
-const FALSE_VALUES = new Set(['0', 'false', 'f', 'no', 'n', 'off', 'disabled', 'disable', '']);
+const TRUE_VALUES = new Set(['1', 'true', 't', 'yes', 'y', 'on', 'enabled', 'enable', 'active', 'ok']);
+const FALSE_VALUES = new Set(['0', 'false', 'f', 'no', 'n', 'off', 'disabled', 'disable', 'inactive', 'nope', '']);
 
 export function toFlag(value, fallback = false) {
   if (value === undefined || value === null) return fallback;
