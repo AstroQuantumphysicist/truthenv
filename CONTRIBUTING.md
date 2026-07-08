@@ -5,7 +5,7 @@ Thanks for your interest in contributing! This is a small, focused library, so c
 ## Getting Started
 
 ```bash
-git clone https://github.com/Lino Brendler/truthenv.git
+git clone https://github.com/AstroQuantumphysicist/truthenv.git
 cd truthenv
 npm test
 ```
