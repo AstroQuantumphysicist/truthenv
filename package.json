@@ -1,6 +1,6 @@
 {
   "name": "truthenv",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Tiny zero-dependency helper for safely reading boolean environment flags.",
   "type": "module",
   "main": "./index.cjs",
